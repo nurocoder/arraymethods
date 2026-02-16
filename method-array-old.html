@@ -1,0 +1,384 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Massiv Metodları - Tapşırıqlı Dərslik</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #0b5ed7;
+      --primary-hover: #094db1;
+      --ok-bg: #eafaf0;
+      --ok-border: #1f9d55;
+      --err-bg: #fff1f1;
+      --err-border: #d64545;
+      --code-bg: #111827;
+      --code-text: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    h1 {
+      margin-top: 0;
+      text-align: center;
+    }
+    #methods {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    .method {
+      background: var(--card);
+      border: 1px solid #dbe3ef;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .method h2 {
+      margin: 0 0 8px 0;
+      color: var(--primary);
+    }
+    .label {
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 12px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      margin: 8px 0 10px;
+    }
+    .section-title {
+      margin: 12px 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .subtle {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0;
+    }
+    .btn {
+      border: none;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn.secondary {
+      background: #6b7280;
+    }
+    .btn.secondary:hover {
+      background: #4b5563;
+    }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid #c9d5e7;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      resize: vertical;
+      margin-top: 8px;
+    }
+    .result {
+      margin-top: 10px;
+      border-left: 4px solid #9ca3af;
+      background: #f3f4f6;
+      padding: 10px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+    .ok {
+      background: var(--ok-bg);
+      border-left-color: var(--ok-border);
+    }
+    .err {
+      background: var(--err-bg);
+      border-left-color: var(--err-border);
+    }
+    #loadError {
+      max-width: 980px;
+      margin: 12px auto;
+      color: #b42318;
+      font-weight: 700;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Massiv Metodları - Tapşırıqlı Dərslik</h1>
+  <div id="loadError"></div>
+  <div id="methods"></div>
+
+  <script>
+    const methodsContainer = document.getElementById("methods");
+    const loadError = document.getElementById("loadError");
+
+    function normalize(value) {
+      if (typeof value === "undefined") return "__undefined__";
+      if (Array.isArray(value)) return value.map(normalize);
+      if (value && typeof value === "object") {
+        const out = {};
+        Object.keys(value).sort().forEach((k) => {
+          out[k] = normalize(value[k]);
+        });
+        return out;
+      }
+      return value;
+    }
+
+    function deepEqual(a, b) {
+      return JSON.stringify(normalize(a)) === JSON.stringify(normalize(b));
+    }
+
+    function pretty(value) {
+      if (typeof value === "string") return value;
+      try {
+        return JSON.stringify(value, null, 2);
+      } catch {
+        return String(value);
+      }
+    }
+
+    function runSnippet(code) {
+      try {
+        const fn = new Function('"use strict";\n' + code);
+        return { ok: true, value: fn() };
+      } catch (err) {
+        return { ok: false, error: err && err.message ? err.message : String(err) };
+      }
+    }
+
+    function setResult(el, text, isOk) {
+      el.className = "result " + (isOk ? "ok" : "err");
+      el.textContent = text;
+    }
+
+    function splitStarterCode(starterCode) {
+      if (!starterCode || typeof starterCode !== "string") return null;
+      const marker = "// TODO";
+      const idx = starterCode.indexOf(marker);
+      if (idx === -1) return null;
+      return {
+        before: starterCode.slice(0, idx),
+        after: starterCode.slice(idx + marker.length)
+      };
+    }
+
+    function buildCard(lesson) {
+      const card = document.createElement("article");
+      card.className = "method";
+
+      const title = document.createElement("h2");
+      title.textContent = lesson.name;
+      card.appendChild(title);
+
+      const description = document.createElement("p");
+      description.innerHTML = '<span class="label">Açıqlama:</span>' + lesson.description;
+      card.appendChild(description);
+
+      const how = document.createElement("p");
+      how.innerHTML = '<span class="label">Necə işləyir:</span>' + lesson.howItWorks;
+      card.appendChild(how);
+
+      const demoTitle = document.createElement("div");
+      demoTitle.className = "section-title";
+      demoTitle.textContent = "1) Nümunə";
+      card.appendChild(demoTitle);
+
+      const demoCode = document.createElement("pre");
+      demoCode.className = "code";
+      demoCode.textContent = lesson.demoCode;
+      card.appendChild(demoCode);
+
+      const demoBtn = document.createElement("button");
+      demoBtn.className = "btn";
+      demoBtn.textContent = "Nümunəni İşlət";
+      card.appendChild(demoBtn);
+
+      const demoResult = document.createElement("div");
+      demoResult.className = "result";
+      demoResult.textContent = "Nəticə burada görünəcək.";
+      card.appendChild(demoResult);
+
+      const demoToggle = document.createElement("button");
+      demoToggle.className = "btn secondary";
+      demoToggle.textContent = "Nümunəni Göstər";
+      card.insertBefore(demoToggle, demoTitle);
+
+      demoTitle.classList.add("hidden");
+      demoCode.classList.add("hidden");
+      demoBtn.classList.add("hidden");
+      demoResult.classList.add("hidden");
+
+      demoToggle.addEventListener("click", () => {
+        const isHidden = demoCode.classList.contains("hidden");
+        demoTitle.classList.toggle("hidden", !isHidden);
+        demoCode.classList.toggle("hidden", !isHidden);
+        demoBtn.classList.toggle("hidden", !isHidden);
+        demoResult.classList.toggle("hidden", !isHidden);
+        demoToggle.textContent = isHidden ? "Nümunəni Gizlət" : "Nümunəni Göstər";
+      });
+
+      demoBtn.addEventListener("click", () => {
+        const result = runSnippet(lesson.demoCode);
+        if (!result.ok) {
+          setResult(demoResult, "Xəta: " + result.error, false);
+          return;
+        }
+        setResult(demoResult, pretty(result.value), true);
+      });
+
+      if (lesson.challenge) {
+        const taskTitle = document.createElement("div");
+        taskTitle.className = "section-title";
+        taskTitle.textContent = "2) Tapşırıq";
+        card.appendChild(taskTitle);
+
+        const instruction = document.createElement("p");
+        instruction.textContent = lesson.challenge.instruction;
+        card.appendChild(instruction);
+
+        const split = splitStarterCode(lesson.challenge.starterCode);
+        let editor;
+        let useSnippetMode = false;
+
+        if (split) {
+          useSnippetMode = true;
+          const codeGuide = document.createElement("pre");
+          codeGuide.className = "code";
+          codeGuide.textContent =
+            split.before + "/* Buraya yalnız yeni kodu yaz */" + split.after;
+          card.appendChild(codeGuide);
+
+          const helper = document.createElement("p");
+          helper.className = "subtle";
+          helper.textContent = "Yalnız çatışmayan kodu yaz. return və sabit təyinlərini dəyişmə.";
+          card.appendChild(helper);
+
+          editor = document.createElement("textarea");
+          editor.placeholder = "Məs: arr.push(4);";
+          editor.value = "";
+          card.appendChild(editor);
+        } else {
+          const helper = document.createElement("p");
+          helper.className = "subtle";
+          helper.textContent = "Bu tapşırıqda bütün kodu aşağıdakı sahəyə yaz.";
+          card.appendChild(helper);
+
+          editor = document.createElement("textarea");
+          editor.value = lesson.challenge.starterCode || "";
+          card.appendChild(editor);
+        }
+
+        const taskBtn = document.createElement("button");
+        taskBtn.className = "btn";
+        taskBtn.textContent = "İşlət";
+        card.appendChild(taskBtn);
+
+        const taskResult = document.createElement("div");
+        taskResult.className = "result";
+        taskResult.textContent = "Kodunu yazıb İşlət düyməsinə bas.";
+        card.appendChild(taskResult);
+
+        taskBtn.addEventListener("click", () => {
+          const userCode = useSnippetMode
+            ? split.before + editor.value + split.after
+            : editor.value;
+          const expectedRun = runSnippet(lesson.challenge.solutionCode);
+
+          if (!expectedRun.ok) {
+            setResult(taskResult, "Dərs konfiqurasiya xətası: " + expectedRun.error, false);
+            return;
+          }
+
+          const userRun = runSnippet(userCode);
+          if (!userRun.ok) {
+            setResult(
+              taskResult,
+              "Səhvdir.\\nXəta: " + userRun.error + "\n\nDüzgün həll:\n" + lesson.challenge.solutionCode,
+              false
+            );
+            return;
+          }
+
+          const mustUse = lesson.challenge.methodMustInclude || "";
+          const usedMethod = mustUse ? userCode.includes(mustUse) : true;
+          const sameOutput = deepEqual(userRun.value, expectedRun.value);
+
+          if (usedMethod && sameOutput) {
+            setResult(taskResult, "Doğrudur.\\nNəticən:\\n" + pretty(userRun.value), true);
+            return;
+          }
+
+          let reason = [];
+          if (!usedMethod) {
+            reason.push("Bu tapşırıqda " + mustUse + " istifadəsini gözləyirəm.");
+          }
+          if (!sameOutput) {
+            reason.push("Nəticə gözlənilən nəticə ilə uyğun gəlmir.");
+          }
+
+          setResult(
+            taskResult,
+            "Səhvdir.\\n" + reason.join("\n") + "\n\nSənin nəticən:\\n" + pretty(userRun.value) +
+            "\n\nGözlənilən nəticə:\\n" + pretty(expectedRun.value) +
+            "\n\nDüzgün həll:\n" + lesson.challenge.solutionCode,
+            false
+          );
+        });
+      }
+
+      methodsContainer.appendChild(card);
+    }
+
+    async function loadLessons() {
+      try {
+        const res = await fetch("./methods.json");
+        if (!res.ok) throw new Error("methods.json yüklənmədi: " + res.status);
+        const lessons = await res.json();
+        methodsContainer.innerHTML = "";
+        lessons.forEach(buildCard);
+      } catch (err) {
+        if (window.location.protocol === "file:") {
+          loadError.innerHTML =
+            "Məlumatlar yüklənmədi. Bu səhifə file:// ilə açıldığı üçün brauzer methods.json faylına girişi bloklayır.<br>" +
+            "Həll: qovluğu lokal server ilə aç. Nümunə əmrlər:<br>" +
+            "1) <code>py -m http.server 5500</code><br>" +
+            "2) və ya VS Code Live Server əlavəsi.";
+          return;
+        }
+        loadError.textContent = "Məlumatlar yüklənmədi: " + (err && err.message ? err.message : String(err));
+      }
+    }
+
+    loadLessons();
+  </script>
+</body>
+</html>
+

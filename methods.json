@@ -1,0 +1,314 @@
+﻿[
+    {
+        "name":  "push()",
+        "description":  "Massivin sonuna element əlavə edir.",
+        "howItWorks":  "Orijinal massivi dəyişir və yeni uzunluğu qaytarır.",
+        "demoCode":  "const arr = [1, 2, 3];\narr.push(4);\nreturn arr;",
+        "challenge":  {
+                          "instruction":  "[1, 2, 3] massivinin sonuna 4 əlavə et və massivi qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".push(",
+                          "solutionCode":  "const arr = [1, 2, 3];\narr.push(4);\nreturn arr;"
+                      }
+    },
+    {
+        "name":  "pop()",
+        "description":  "Massivin son elementini silir və qaytarır.",
+        "howItWorks":  "Orijinal massivi dəyişir; silinən elementi ayrıca əldə edə bilərsən.",
+        "demoCode":  "const arr = [1, 2, 3, 4];\nconst removed = arr.pop();\nreturn { removed, rest: arr };",
+        "challenge":  {
+                          "instruction":  "Son elementi sil, nəticəni `removed` dəyişəninə yaz və `{ removed, rest: arr }` qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3, 4];\nlet removed;\n// TODO\nreturn { removed, rest: arr };",
+                          "methodMustInclude":  ".pop(",
+                          "solutionCode":  "const arr = [1, 2, 3, 4];\nlet removed;\nremoved = arr.pop();\nreturn { removed, rest: arr };"
+                      }
+    },
+    {
+        "name":  "unshift()",
+        "description":  "Massivin əvvəlinə element əlavə edir.",
+        "howItWorks":  "Orijinal massivi dəyişir və yeni uzunluğu qaytarır.",
+        "demoCode":  "const arr = [1, 2, 3];\narr.unshift(0);\nreturn arr;",
+        "challenge":  {
+                          "instruction":  "Massivin əvvəlinə 0 əlavə et və massivi qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".unshift(",
+                          "solutionCode":  "const arr = [1, 2, 3];\narr.unshift(0);\nreturn arr;"
+                      }
+    },
+    {
+        "name":  "shift()",
+        "description":  "Massivin ilk elementini silir və qaytarır.",
+        "howItWorks":  "Orijinal massivi dəyişir; ilk element çıxarılır.",
+        "demoCode":  "const arr = [0, 1, 2, 3];\nconst removed = arr.shift();\nreturn { removed, rest: arr };",
+        "challenge":  {
+                          "instruction":  "İlk elementi sil, `removed` dəyişəninə yaz və `{ removed, rest: arr }` qaytar.",
+                          "starterCode":  "const arr = [0, 1, 2, 3];\nlet removed;\n// TODO\nreturn { removed, rest: arr };",
+                          "methodMustInclude":  ".shift(",
+                          "solutionCode":  "const arr = [0, 1, 2, 3];\nlet removed;\nremoved = arr.shift();\nreturn { removed, rest: arr };"
+                      }
+    },
+    {
+        "name":  "includes()",
+        "description":  "Elementin massivdə olub-olmadığını yoxlayır.",
+        "howItWorks":  "Nəticə olaraq `true` və ya `false` qaytarır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.includes(2);",
+        "challenge":  {
+                          "instruction":  "2 ədədinin massivdə olub-olmadığını yoxla və nəticəni qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn false;",
+                          "methodMustInclude":  ".includes(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.includes(2);"
+                      }
+    },
+    {
+        "name":  "indexOf()",
+        "description":  "Elementin ilk indeksini qaytarır.",
+        "howItWorks":  "Element tapılmasa `-1` qaytarılır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.indexOf(3);",
+        "challenge":  {
+                          "instruction":  "3 elementinin indeksini tap və qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn -1;",
+                          "methodMustInclude":  ".indexOf(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.indexOf(3);"
+                      }
+    },
+    {
+        "name":  "lastIndexOf()",
+        "description":  "Elementin son göründüyü indeksini qaytarır.",
+        "howItWorks":  "Axtarışı massivin sonundan aparır.",
+        "demoCode":  "const arr = [1, 3, 2, 3];\nreturn arr.lastIndexOf(3);",
+        "challenge":  {
+                          "instruction":  "3 elementinin son indeksini tap və qaytar.",
+                          "starterCode":  "const arr = [1, 3, 2, 3];\n// TODO\nreturn -1;",
+                          "methodMustInclude":  ".lastIndexOf(",
+                          "solutionCode":  "const arr = [1, 3, 2, 3];\nreturn arr.lastIndexOf(3);"
+                      }
+    },
+    {
+        "name":  "find()",
+        "description":  "Şərtə uyğun ilk elementi qaytarır.",
+        "howItWorks":  "Callback şərti doğru olan ilk elementi verir.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.find((x) =\u003e x \u003e 2);",
+        "challenge":  {
+                          "instruction":  "2-dən böyük olan ilk elementi tap və qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn null;",
+                          "methodMustInclude":  ".find(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.find((x) =\u003e x \u003e 2);"
+                      }
+    },
+    {
+        "name":  "findIndex()",
+        "description":  "Şərtə uyğun ilk elementin indeksini qaytarır.",
+        "howItWorks":  "Şərti ödəyən ilk elementin mövqeyini verir.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.findIndex((x) =\u003e x \u003e 2);",
+        "challenge":  {
+                          "instruction":  "2-dən böyük olan ilk elementin indeksini tap və qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn -1;",
+                          "methodMustInclude":  ".findIndex(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.findIndex((x) =\u003e x \u003e 2);"
+                      }
+    },
+    {
+        "name":  "map()",
+        "description":  "Hər elementi dəyişdirib yeni massiv yaradır.",
+        "howItWorks":  "Orijinal massiv dəyişmir, yeni massiv qaytarılır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.map((x) =\u003e x * 2);",
+        "challenge":  {
+                          "instruction":  "Hər elementi 2-yə vur və yeni massivi qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".map(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.map((x) =\u003e x * 2);"
+                      }
+    },
+    {
+        "name":  "filter()",
+        "description":  "Şərtə uyğun elementləri seçib yeni massiv yaradır.",
+        "howItWorks":  "Şərti ödəyən elementlər saxlanılır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.filter((x) =\u003e x \u003e 1);",
+        "challenge":  {
+                          "instruction":  "1-dən böyük elementləri filtre et və qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".filter(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.filter((x) =\u003e x \u003e 1);"
+                      }
+    },
+    {
+        "name":  "reduce()",
+        "description":  "Elementləri bir nəticədə birləşdirir.",
+        "howItWorks":  "Akkumulyator ilə addım-addım hesablayır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.reduce((a, b) =\u003e a + b, 0);",
+        "challenge":  {
+                          "instruction":  "Massivdəki ədədləri topla və nəticəni qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn 0;",
+                          "methodMustInclude":  ".reduce(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.reduce((a, b) =\u003e a + b, 0);"
+                      }
+    },
+    {
+        "name":  "slice()",
+        "description":  "Massivin bir hissəsini çıxarır.",
+        "howItWorks":  "Orijinal massivi dəyişdirmədən yeni hissə qaytarır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.slice(1, 3);",
+        "challenge":  {
+                          "instruction":  "1-ci indeksdən başlayıb 3-cü indeksə qədər hissəni qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn [];",
+                          "methodMustInclude":  ".slice(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.slice(1, 3);"
+                      }
+    },
+    {
+        "name":  "splice()",
+        "description":  "Massivdən element silir, əlavə edir və ya əvəz edir.",
+        "howItWorks":  "Orijinal massivi dəyişir və silinən hissəni qaytarır.",
+        "demoCode":  "const arr = [1, 2, 3];\nconst removed = arr.splice(1, 1);\nreturn { removed, rest: arr };",
+        "challenge":  {
+                          "instruction":  "1-ci indeksdən 1 elementi sil və `{ removed, rest: arr }` qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\nlet removed;\n// TODO\nreturn { removed, rest: arr };",
+                          "methodMustInclude":  ".splice(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nlet removed;\nremoved = arr.splice(1, 1);\nreturn { removed, rest: arr };"
+                      }
+    },
+    {
+        "name":  "sort()",
+        "description":  "Massiv elementlərini sıralayır.",
+        "howItWorks":  "Orijinal massiv yerində dəyişir (in-place).",
+        "demoCode":  "const arr = [3, 1, 2];\narr.sort();\nreturn arr;",
+        "challenge":  {
+                          "instruction":  "Massivi kiçikdən böyüyə sırala və qaytar.",
+                          "starterCode":  "const arr = [3, 1, 2];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".sort(",
+                          "solutionCode":  "const arr = [3, 1, 2];\narr.sort();\nreturn arr;"
+                      }
+    },
+    {
+        "name":  "reverse()",
+        "description":  "Massivi tərsinə çevirir.",
+        "howItWorks":  "Orijinal massivi dəyişir.",
+        "demoCode":  "const arr = [1, 2, 3];\narr.reverse();\nreturn arr;",
+        "challenge":  {
+                          "instruction":  "Massivi tərsinə çevir və qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".reverse(",
+                          "solutionCode":  "const arr = [1, 2, 3];\narr.reverse();\nreturn arr;"
+                      }
+    },
+    {
+        "name":  "toReversed()",
+        "description":  "Tərsinə çevrilmiş yeni massiv qaytarır.",
+        "howItWorks":  "Orijinal massiv dəyişməz qalır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.toReversed();",
+        "challenge":  {
+                          "instruction":  "Orijinalı dəyişmədən tərsinə çevrilmiş yeni massivi qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".toReversed(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.toReversed();"
+                      }
+    },
+    {
+        "name":  "toSorted()",
+        "description":  "Sıralanmış yeni massiv qaytarır.",
+        "howItWorks":  "Orijinal massiv dəyişmədən yeni massiv yaradır.",
+        "demoCode":  "const arr = [3, 1, 2];\nreturn arr.toSorted();",
+        "challenge":  {
+                          "instruction":  "Orijinalı dəyişmədən sıralanmış yeni massivi qaytar.",
+                          "starterCode":  "const arr = [3, 1, 2];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".toSorted(",
+                          "solutionCode":  "const arr = [3, 1, 2];\nreturn arr.toSorted();"
+                      }
+    },
+    {
+        "name":  "concat()",
+        "description":  "Massivləri birləşdirir.",
+        "howItWorks":  "Orijinalı dəyişmədən yeni massiv qaytarır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.concat([4, 5]);",
+        "challenge":  {
+                          "instruction":  "[1, 2, 3] massivini [4, 5] ilə birləşdir və nəticəni qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn arr;",
+                          "methodMustInclude":  ".concat(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.concat([4, 5]);"
+                      }
+    },
+    {
+        "name":  "join()",
+        "description":  "Massiv elementlərini mətnə çevirib birləşdirir.",
+        "howItWorks":  "Verilən ayırıcı ilə string yaradır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.join(\u0027-\u0027);",
+        "challenge":  {
+                          "instruction":  "Massiv elementlərini `-` ayırıcısı ilə birləşdir və qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn \u0027\u0027;",
+                          "methodMustInclude":  ".join(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.join(\u0027-\u0027);"
+                      }
+    },
+    {
+        "name":  "toString()",
+        "description":  "Massivi mətn (string) formatına çevirir.",
+        "howItWorks":  "Elementləri vergüllə ayrılmış string kimi qaytarır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn arr.toString();",
+        "challenge":  {
+                          "instruction":  "Massivi string formatına çevir və qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn \u0027\u0027;",
+                          "methodMustInclude":  ".toString(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn arr.toString();"
+                      }
+    },
+    {
+        "name":  "flat()",
+        "description":  "Massivi verilən dərinliyə qədər düzləşdirir.",
+        "howItWorks":  "Default dərinlik 1-dir.",
+        "demoCode":  "const nested = [1, [2, 3], [4, [5]]];\nreturn nested.flat();",
+        "challenge":  {
+                          "instruction":  "Massivi 1 səviyyə düzləşdir və qaytar.",
+                          "starterCode":  "const nested = [1, [2, 3], [4, [5]]];\n// TODO\nreturn nested;",
+                          "methodMustInclude":  ".flat(",
+                          "solutionCode":  "const nested = [1, [2, 3], [4, [5]]];\nreturn nested.flat();"
+                      }
+    },
+    {
+        "name":  "flat(2)",
+        "description":  "Massivi iki səviyyəyə qədər düzləşdirir.",
+        "howItWorks":  "Dərinlik parametrini artıraraq daha çox açır.",
+        "demoCode":  "const nested = [1, [2, 3], [4, [5]]];\nreturn nested.flat(2);",
+        "challenge":  {
+                          "instruction":  "Massivi 2 səviyyə düzləşdir və qaytar.",
+                          "starterCode":  "const nested = [1, [2, 3], [4, [5]]];\n// TODO\nreturn nested;",
+                          "methodMustInclude":  ".flat(2)",
+                          "solutionCode":  "const nested = [1, [2, 3], [4, [5]]];\nreturn nested.flat(2);"
+                      }
+    },
+    {
+        "name":  "keys()",
+        "description":  "Massivin indeks iteratorunu qaytarır.",
+        "howItWorks":  "`...` (spread) ilə massivə çevirmək mümkündür.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn [...arr.keys()];",
+        "challenge":  {
+                          "instruction":  "İndeksləri massiv formatında qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn [];",
+                          "methodMustInclude":  ".keys(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn [...arr.keys()];"
+                      }
+    },
+    {
+        "name":  "values()",
+        "description":  "Massivin dəyər iteratorunu qaytarır.",
+        "howItWorks":  "Spread operatoru ilə normal massiv əldə edilir.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn [...arr.values()];",
+        "challenge":  {
+                          "instruction":  "Dəyərləri massiv formatında qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn [];",
+                          "methodMustInclude":  ".values(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn [...arr.values()];"
+                      }
+    },
+    {
+        "name":  "entries()",
+        "description":  "[indeks, dəyər] cütlükləri iteratoru qaytarır.",
+        "howItWorks":  "Hər element `[index, value]` formatındadır.",
+        "demoCode":  "const arr = [1, 2, 3];\nreturn [...arr.entries()];",
+        "challenge":  {
+                          "instruction":  "İndeks+dəyər cütlüklərini massiv kimi qaytar.",
+                          "starterCode":  "const arr = [1, 2, 3];\n// TODO\nreturn [];",
+                          "methodMustInclude":  ".entries(",
+                          "solutionCode":  "const arr = [1, 2, 3];\nreturn [...arr.entries()];"
+                      }
+    }
+]

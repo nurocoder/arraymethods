@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Array Metodları - Dərslik</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 20px; }
+    h1 { text-align: center; color: #333; }
+    .method { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin: 15px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .method h2 { margin-top: 0; color: #0077cc; }
+    .code { background: #272822; color: #f8f8f2; padding: 10px; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
+    .result { margin-top: 10px; padding: 8px; background: #eef; border-left: 4px solid #0077cc; }
+    button { margin-top: 10px; padding: 8px 12px; background: #0077cc; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #005fa3; }
+  </style>
+</head>
+<body>
+
+<h1>JavaScript Array Metodları - Dərslik</h1>
+
+<div class="method">
+  <h2>push()</h2>
+  <p>Massivin sonuna element əlavə edir.</p>
+  <div class="code">let arr = [1,2,3]; arr.push(4); // [1,2,3,4]</div>
+  <button onclick="demoPush()">İşlə</button>
+  <div class="result" id="pushResult"></div>
+</div>
+
+<div class="method">
+  <h2>pop()</h2>
+  <p>Massivin sonuncu elementini silir və qaytarır.</p>
+  <div class="code">let arr = [1,2,3]; let removed = arr.pop();</div>
+  <button onclick="demoPop()">İşlə</button>
+  <div class="result" id="popResult"></div>
+</div>
+
+<div class="method">
+  <h2>map()</h2>
+  <p>Hər elementi dəyişdirərək yeni massiv qaytarır.</p>
+  <div class="code">let arr = [1,2,3]; let doubled = arr.map(x => x*2);</div>
+  <button onclick="demoMap()">İşlə</button>
+  <div class="result" id="mapResult"></div>
+</div>
+
+<div class="method">
+  <h2>includes()</h2>
+  <p>Massivdə element var‑yox olduğunu yoxlayır.</p>
+  <div class="code">let arr = [1,2,3]; arr.includes(2);</div>
+  <button onclick="demoIncludes()">İşlə</button>
+  <div class="result" id="includesResult"></div>
+</div>
+
+<div class="method">
+  <h2>toReversed()</h2>
+  <p>Massivin tərsini yeni massiv kimi qaytarır, orijinalı dəyişmir.</p>
+  <div class="code">let arr = [1,2,3]; let reversed = arr.toReversed();</div>
+  <button onclick="demoToReversed()">İşlə</button>
+  <div class="result" id="toReversedResult"></div>
+</div>
+
+<script>
+  function demoPush() {
+    let arr = [1,2,3];
+    arr.push(4);
+    document.getElementById("pushResult").innerText = JSON.stringify(arr);
+  }
+
+  function demoPop() {
+    let arr = [1,2,3];
+    let removed = arr.pop();
+    document.getElementById("popResult").innerText = "Silinən: " + removed + " | Qalan: " + JSON.stringify(arr);
+  }
+
+  function demoMap() {
+    let arr = [1,2,3];
+    let doubled = arr.map(x => x*2);
+    document.getElementById("mapResult").innerText = JSON.stringify(doubled);
+  }
+
+  function demoIncludes() {
+    let arr = [1,2,3];
+    let hasTwo = arr.includes(2);
+    document.getElementById("includesResult").innerText = hasTwo;
+  }
+
+  function demoToReversed() {
+    let arr = [1,2,3];
+    let reversed = arr.toReversed();
+    document.getElementById("toReversedResult").innerText = "Yeni: " + JSON.stringify(reversed) + " | Orijinal: " + JSON.stringify(arr);
+  }
+</script>
+
+</body>
+</html>
